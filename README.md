@@ -1,3 +1,5 @@
+[![CircleCI](https://dl.circleci.com/status-badge/img/gh/mtharpe/twingate-panel/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/mtharpe/twingate-panel/tree/main)
+
 # Twingate Panel
 
 A GNOME Shell extension that controls the [Twingate](https://www.twingate.com/) VPN client from the top panel — toggle connect/disconnect, sign in, switch accounts, browse resources, and see live reachability with optional pings.

@@ -1,0 +1,43 @@
+version: 2.1
+description: Validate ESM JavaScript syntax, metadata.json, and GSettings schema for Twingate Panel
+
+executors:
+  node:
+    docker:
+      - image: cimg/node:22.14
+  alpine:
+    docker:
+      - image: alpine:3.20
+
+jobs:
+  js-syntax:
+    executor: node
+    steps:
+      - checkout
+      - run:
+          name: Check ES module syntax on all .js files
+          command: |
+            for f in extension.js prefs.js; do
+              echo "==> Checking $f"
+              node --input-type=module --check < "$f"
+            done
+
+  metadata-and-schema:
+    executor: alpine
+    steps:
+      - checkout
+      - run:
+          name: Install jq and glib-dev (glib-compile-schemas)
+          command: apk add --no-cache jq glib-dev
+      - run:
+          name: Validate metadata.json
+          command: jq -e '.uuid and .name and ."shell-version"' metadata.json > /dev/null
+      - run:
+          name: Validate GSettings XML schema
+          command: glib-compile-schemas --strict --dry-run schemas
+
+workflows:
+  validate:
+    jobs:
+      - js-syntax
+      - metadata-and-schema
